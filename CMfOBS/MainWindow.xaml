@@ -1,0 +1,159 @@
+﻿<Window x:Class="CMfOBS.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:p="clr-namespace:CMfOBS.Resources"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CMfOBS"
+        mc:Ignorable="d"
+        Title="{x:Static p:Strings.ProgramName}"
+        Height="600"
+        Width="850"
+        MinHeight="600"
+        MinWidth="850"
+        WindowStartupLocation="CenterScreen">
+    
+        
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="4*"/>
+            <ColumnDefinition Width="6*"/>
+            <ColumnDefinition Width="5*"/>
+        </Grid.ColumnDefinitions>
+
+        <!--Секция предпросмотра настроек-->
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Label x:Name="lableSectionConfigSettings"
+               Grid.Row="0"
+               Margin="0,0,12,0"
+               FontSize="14"
+               Content="{x:Static p:Strings.lableSectionConfigSettings}"/>
+            <ListBox Grid.Row="1"
+                 Margin="0,0,12,0"
+                 FontSize="14"/>
+        </Grid>
+
+        <!--Секция списка-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Label x:Name="lableSectionConfigs"
+                   Grid.Row="0"
+                   Margin="0,0,12,0"
+                   FontSize="14"
+                   Content="{x:Static p:Strings.lableSectionConfigs}"/> 
+            <ListBox x:Name="listBoxConfigs"
+                   Grid.Row="1"
+                   Margin="0,0,12,0"
+                   FontSize="14"
+                   SelectionChanged="listBoxConfigs_SelectionChanged"/>
+        </Grid>
+
+        <!--Секция кнопок-->
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!--Верхняя панель кнопок-->
+            <!--Label здесь намеренно пустой для простого отступа-->
+            <Label x:Name="lableSectionButtons"
+               Grid.Row="0"
+               Content=""
+               FontSize="14"
+               Margin="0,0,12,0"/>
+
+            <StackPanel Grid.Row="1">
+                <Button x:Name="btOpenConfigsFolder"
+                        Content="{x:Static p:Strings.btOpenConfigsFolder}"
+                        Height="35"
+                        Margin="0,0,0,8"
+                        Click="btOpenConfigsFolder_Click"/>
+                <Button x:Name="btOpenOBSconfig"
+                        Content="{x:Static p:Strings.btOpenOBSconfig}"
+                        Height="35"
+                        Margin="0,0,0,8"
+                        Click="btOpenOBSconfig_Click"/>
+                <Button x:Name="btSpecifyOBSconfigFolder"
+                        Content="{x:Static p:Strings.btSpecifyOBSconfigFolder}"
+                        Height="35"
+                        Margin="0,0,0,8"
+                        Click="btSpecifyOBSconfigFolder_Click"/>
+                <Button x:Name="btSpecifySaveFolderForConfigs"
+                        Content="{x:Static p:Strings.btSpecifySaveFolderForConfigs}"
+                        Height="35"
+                        Margin="0,0,0,8"
+                        Click="btSpecifySaveFolderForConfigs_Click"/>
+            </StackPanel>
+
+            <!--Средняя панель кнопок-->
+            <StackPanel Grid.Row="3">
+                <Label Content="{x:Static p:Strings.labelConfigName}"/>
+
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="25"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="textBoxConfigName"
+                             Grid.Column="0"
+                             Height="25"
+                             Margin="0,0,5,0"
+                             TextAlignment="Left"
+                             FontSize="14"
+                             MaxLength="100"/>
+                    <Button x:Name="btClearTextBoxConfigName"
+                            Grid.Column="1"
+                            Height="25"
+                            Width="25"
+                            Content="X"
+                            Click="btClearTextBoxConfigName_Click"/>
+                </Grid>
+                <Button x:Name="btCreateConfig"
+                        Content="{x:Static p:Strings.btCreateConfig}"
+                        Height="35"
+                        Margin="0,0,0,8"
+                        Click="btCreateConfig_Click"/>
+                <Button x:Name="btCloneConfig"
+                        Content="{x:Static p:Strings.btCloneConfig}"
+                        Height="35"
+                        Margin="0,0,0,8"
+                        Click="btCloneConfig_Click"/>
+                <Button x:Name="btDeleteConfig"
+                        Content="{x:Static p:Strings.btDeleteConfig}"
+                        Height="35"
+                        Margin="0,0,0,8"
+                        Click="btDeleteConfig_Click"/>
+            </StackPanel>
+
+            <!--Нижняя панель кнопок-->
+            <StackPanel Grid.Row="5">
+                <!--<CheckBox x:Name="checkboxAutoClose"
+                      Content="{x:Static p:Strings.checkboxAutoClose}"
+                      Margin="0,0,0,10"
+                      IsEnabled="False"/>-->
+
+                <CheckBox x:Name="checkboxAutoRunOBS"
+                          Content="{x:Static p:Strings.checkboxAutoRunOBS}"
+                          Margin="0,0,0,12"/>
+
+                <Button x:Name="btApplyConfig"
+                        Content="{x:Static p:Strings.btApplyConfig}"
+                        Height="40"
+                        Click="btApplyConfig_Click"/>
+
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
